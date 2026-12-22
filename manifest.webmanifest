@@ -1,0 +1,23 @@
+{
+  "name": "PIZARRA, manager de fútbol tico",
+  "short_name": "Pizarra",
+  "description": "Sos el técnico de un club tico: armás el once, fichás, cuidás la plata y ves el partido minuto a minuto. Funciona sin internet.",
+  "lang": "es-CR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12332A",
+  "theme_color": "#0E271F",
+  "categories": ["games", "sports"],
+  "icons": [
+    {"src": "icono-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icono-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icono-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "captura-1.jpg", "sizes": "786x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "El partido, minuto a minuto"},
+    {"src": "captura-2.jpg", "sizes": "786x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "Armá el once en la pizarra"},
+    {"src": "captura-3.jpg", "sizes": "786x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "El periódico del día siguiente"},
+    {"src": "captura-4.jpg", "sizes": "786x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "Fichajes y pujas"}
+  ]
+}
