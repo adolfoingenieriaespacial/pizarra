@@ -219,7 +219,32 @@ details[open]>summary:after{transform:rotate(-135deg)}
 .pasos li:last-child{border-bottom:none}
 .pasos li:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--amber);color:var(--amber);
   display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:16px}
+.pasos{clear:both}
+.pasos li>span{flex:1;min-width:0}
 .pasos .ic{display:inline-block;vertical-align:-6px;color:var(--sky)}
+/* botón tal como se ve en el teléfono, para reconocerlo */
+.tecla{display:inline-flex;align-items:center;gap:5px;min-height:32px;margin:2px 0;padding:2px 10px;border-radius:9px;background:var(--chalk);color:#12332A;font-weight:600;font-size:15.5px;line-height:1.2;vertical-align:middle}
+.tecla .ic{color:inherit;vertical-align:0}
+/* dibujo de la barra del navegador, que señala el botón que hay que tocar */
+.barra{margin:0 0 10px;padding:3px 10px 16px;border:2px solid var(--rule);border-top:0;border-radius:0 0 24px 24px;background:linear-gradient(transparent,var(--board-3) 60%);font-size:14px;line-height:1.3;text-align:center;color:var(--chalk-dim)}
+.barra div{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:28px}
+.barra.arriba{display:flex;flex-direction:column-reverse;padding:14px 10px 0;border-top:2px solid var(--rule);border-bottom:0;border-radius:24px 24px 0 0;background:linear-gradient(var(--board-3) 40%,transparent)}
+.barra.arriba div{margin:0 0 28px}
+.barra i,.barra b{height:38px;border-radius:19px;background:#28473D}
+.barra i{flex:none;width:38px;display:grid;place-items:center;position:relative}
+.barra b{flex:1;min-width:0;display:flex}
+.barra b span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;line-height:38px;padding:0 5px;color:var(--chalk)}
+.barra .ic{color:var(--chalk);vertical-align:0}
+.barra .aqui{box-shadow:0 0 0 3px var(--amber)}
+.barra .aqui:before{content:"";position:absolute;left:50%;bottom:calc(100% + 7px);margin-left:-10px;border:10px solid transparent;border-top:13px solid var(--amber);border-bottom:0;animation:senala .7s ease-in-out infinite alternate}
+.barra.arriba .aqui:before{bottom:auto;top:calc(100% + 7px);border-top:0;border-bottom:13px solid var(--amber);animation-name:senalaA}
+#guia ul{margin:0 0 6px;padding-left:20px}
+#guia ul li{margin:0 0 10px}
+#guia ul b{color:var(--chalk)}
+#guia ul .ic{display:inline-block;vertical-align:-5px;color:var(--sky)}
+@keyframes senala{to{transform:translateY(-5px)}}
+@keyframes senalaA{to{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.barra .aqui:before{animation:none}}
 
 /* portada de prensa */
 .paper{background:#EDE7D9;color:#16130E;border-radius:2px;padding:16px 16px 18px;
@@ -2203,6 +2228,14 @@ const IC={
  mas:'<rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M12 8.500v7M8.500 12h7"/>',
  puntos:'<circle cx="5.500" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="18.500" cy="12" r=".9"/>',
  puntosv:'<circle cx="12" cy="5.500" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="12" cy="18.500" r=".9"/>',
+ atras:'<path d="m14.500 5.500-6.500 6.500 6.500 6.500"/>',
+ adelante:'<path d="m9.500 5.500 6.500 6.500-6.500 6.500"/>',
+ abajo:'<path d="m5.500 9 6.500 6.500 6.500-6.500"/>',
+ recargar:'<path d="M18.700 13a7 7 0 1 1-1.900-6M18.500 3.500v4.200h-4.200"/>',
+ pestanas:'<rect x="4" y="8.500" width="11.500" height="11.500" rx="2.500"/><path d="M8.500 5.800A2.500 2.500 0 0 1 10.700 4H17.500A2.500 2.500 0 0 1 20 6.500v6.800a2.500 2.500 0 0 1-1.800 2.400"/>',
+ pagina:'<rect x="5" y="5" width="14" height="8" rx="1.500"/><path d="M5 16.500h14M5 19.800h8"/>',
+ libro:'<path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zv13"/>',
+ brujula:'<circle cx="12" cy="12" r="8.500"/><path d="m15.800 8.200-2.300 5.300-5.300 2.300 2.300-5.300z"/>',
  ayuda:'<circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.600c0-1.400 1.100-2.400 2.500-2.400s2.500.9 2.500 2.300c0 1.800-2.500 2-2.500 3.900M12 16.700v.1"/>',
  copia:'<path d="M12 4v10.500m-4-4 4 4 4-4M4.500 15.500v4h15v-4"/>',
  traer:'<path d="M12 14.500V4M8 8l4-4 4 4M4.500 15.500v4h15v-4"/>',
@@ -3063,7 +3096,7 @@ function askSet(v){const e=document.getElementById('askv'); if(!e)return;
 function _run(v){ const f=_cb; _cb=null; if(f)f(v); }
 
 /* ---------- menú y ayuda ---------- */
-const VERSION=18;
+const VERSION='18.1';
 const LEGAL='Juego de aficionados, sin relación con los clubes, los jugadores, la UNAFUT ni sus patrocinadores. Los partidos, las noticias y el nivel de cada jugador son inventados.';
 const FUENTES='Nombres de Primera tomados de BeSoccer, ESPN Costa Rica y UNAFUT a julio de 2026; los de Ascenso son inventados. Escudos y estadios dibujados para el juego: no son los oficiales.';
 function menu(){
@@ -3096,7 +3129,7 @@ function ayuda(){
 const UA=navigator.userAgent;
 const ES_IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
 const ES_ANDROID=/Android/.test(UA);
-const EN_OTRA_APP=/FBAN|FBAV|FB_IAB|Instagram|Snapchat|TikTok|musical_ly|BytedanceWebview|Twitter|LinkedInApp|GSA\/|Line\/|; wv\)/i.test(UA);  // navegador metido dentro de otra app
+const EN_OTRA_APP=/FBAN|FBAV|FB_IAB|Instagram|Snapchat|TikTok|musical_ly|BytedanceWebview|Twitter|LinkedInApp|GSA\/|Line\/|FxiOS|EdgiOS|; wv\)/i.test(UA)||(ES_IOS&&!/Safari\//.test(UA));  // navegador metido dentro de otra app, o que no es Safari ni Chrome
 const EMBEBIDO=window.self!==window.top;
 const GUARDADO=EMBEBIDO?'Este es un enlace de prueba y la partida puede perderse al cerrar: guardá una copia desde el menú.':'La partida se guarda sola en este aparato.';
 const EN_LINEA=/^https?:$/.test(location.protocol)&&!EMBEBIDO;     // solo entonces hay un enlace que mandar
@@ -3112,27 +3145,52 @@ function tarjetaInstalar(){
     <button class="btn main mini" onclick="instalar()">Instalar</button></div>`;
 }
 const pintarInstalar=()=>document.querySelectorAll('.inst').forEach(e=>e.innerHTML=tarjetaInstalar());
-window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); instalador=e; pintarInstalar(); });
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); instalador=e; pintarInstalar();
+  // Chrome lo da a los 30 segundos: si la persona está leyendo los pasos, se cambian por un solo toque
+  if(dlg.open&&$('#guia'))$('#dlgbody').innerHTML=`<h3>Instalar en ${APARATO}</h3><div class="btnrow"><button class="btn main" onclick="instalar()">Instalar ahora</button></div>`; });
 window.addEventListener('appinstalled',()=>{ instalador=null; document.querySelectorAll('.inst').forEach(e=>e.innerHTML='');
   say('Buscá el ícono de Pizarra en tu pantalla de inicio o entre tus aplicaciones. Tu partida ya está ahí.','¡Listo, quedó instalada!'); });
+/* El botón que hay que tocar cambia de lugar con cada versión: Safari 27 lo tiene a la izquierda de la dirección, el 26 a la derecha y los
+   anteriores en el centro. Por eso se dibuja la barra de cada uno. En «orden», [ ] encierra la dirección y * marca el botón. */
+const barra=(cual,orden,arriba)=>`<div class="barra${arriba?' arriba':''}" aria-hidden="true" onclick="this.firstChild.data='Esto es un dibujo. El botón está ${arriba?'arriba':'abajo'}, fuera del juego'">La barra de${cual}, ${arriba?'arriba':'abajo'} en tu pantalla<div>${orden.split(' ').map(x=>x==='['?'<b>':x===']'?'</b>'
+  :x==='dir'?`<span>${esc(location.hostname)}</span>`:`<i${x[0]==='*'?' class="aqui"':''}>${ico(x.replace('*',''),22)}</i>`).join('')}</div></div>`;
+const tecla=(i,t)=>`<b class="tecla">${i?ico(i,20):''}${t||''}</b>`;
+const SAFARI=+(UA.match(/Version\/(\d+)/)||[])[1];
+const IOS_VIEJO=ES_IOS&&SAFARI<26, IPAD=ES_IOS&&!/iPhone|iPod/.test(UA), CHROME_IOS=/CriOS/.test(UA);
+function pasosInstalar(){
+  if(EN_OTRA_APP)return [
+    `Buscá en esta pantalla ${ico('puntosv',22)}, ${ico('puntos',22)} o ${ico('brujula',22)} y escogé «Abrir en ${ES_IOS?'Safari':'Chrome'}» o «Abrir en el navegador».`,
+    `Si no lo encontrás, tocá «Copiar el enlace», abrí ${ES_IOS?'Safari':'Chrome'} y pegalo en la dirección.`,
+    'Cuando se abra ahí, tocá Instalar otra vez.'];
+  const compartir=tecla('compartir','Compartir'), inicio=tecla('mas','Agregar a Inicio'), mas=tecla('abajo','Ver más');
+  if(ES_IOS){
+    const fin=`Tocá ${tecla('','Agregar')}. Si sale «Abrir como app web», dejalo encendido.`;
+    if(CHROME_IOS||IPAD)return [barra(CHROME_IOS?' Chrome':' Safari',CHROME_IOS?'[ dir *compartir ]':'atras [ dir recargar ] *compartir pestanas',1)+`A la derecha de la dirección, tocá el cuadrito con la flecha ${tecla('compartir')}`,
+      `Tocá ${inicio}. Si no lo ves, tocá antes ${mas} o bajá en la lista.`,fin];
+    if(IOS_VIEJO)return [barra(' Safari','atras adelante *compartir libro pestanas')+`En el centro, tocá el cuadrito con la flecha ${tecla('compartir')}`,
+      `Bajá en la lista y tocá ${inicio}`,fin];
+    return [SAFARI===26?barra(' Safari','atras [ pagina dir recargar ] *puntos')+`A la derecha de la dirección, tocá los tres puntos ${tecla('puntos')}`
+        :barra(' Safari','atras [ *menu dir recargar ] pestanas')+`A la izquierda de la dirección, tocá las tres rayas ${tecla('menu')}`,
+      `Tocá ${compartir}`,`Tocá ${mas} y después ${inicio}`,fin];
+  }
+  if(/SamsungBrowser/.test(UA))return [barra('l navegador','atras adelante inicio pestanas *menu')+`A la derecha, tocá las tres rayas ${tecla('menu')}`,
+    `Escogé ${tecla('','Agregar página a')} y después ${tecla('','Pantalla de inicio')}`,`Tocá ${tecla('','Agregar')}`];
+  return [barra('l navegador','[ dir ] pestanas *puntosv',1)+`A la derecha, tocá los tres puntos ${tecla('puntosv')}`,
+    `Escogé ${tecla('','Agregar a la pantalla principal')} o ${tecla('','Instalar app')}`,`Tocá ${tecla('','Instalar')}`];
+}
 async function instalar(){
   if(instalador){ const e=instalador; instalador=null; if(dlg.open)dlg.close(); e.prompt(); await e.userChoice; pintarInstalar(); return; }
-  const pasos=EN_OTRA_APP?[
-      `Tocá los tres puntos ${ico('puntosv',22)} o ${ico('puntos',22)} de esta pantalla.`,
-      `Escogé «Abrir en ${ES_IOS?'Safari':'Chrome'}» o «Abrir en el navegador».`,
-      'Cuando se abra ahí, tocá Instalar otra vez.']
-    :ES_IOS?[
-      `Tocá ${ico('puntos',22)} y después «Compartir» ${ico('compartir',22)}. ${/iPhone/.test(UA)?'En iPhones con una versión anterior, '+ico('compartir',22)+' ya está abajo en la barra.':'En iPad suele estar arriba a la derecha.'}`,
-      `Bajá un poco y tocá «Agregar a Inicio» ${ico('mas',22)}. Si no lo ves, tocá antes «Ver más».`,
-      'Dejá encendido «Abrir como app web» y tocá «Agregar».']
-    :[`Tocá los tres puntos ${ico('puntosv',22)}, arriba a la derecha.`,
-      'Escogé «Instalar app» o «Agregar a la pantalla principal».',
-      'Tocá «Instalar».'];
+  const pasos=pasosInstalar();
   shell(`<h3>${EN_OTRA_APP?'Primero abrilo en el navegador':'Instalar en '+APARATO}</h3>
-    ${EN_OTRA_APP?'<div class="small">Estás viendo el juego dentro de otra aplicación, y desde aquí el teléfono no deja instalar.</div>':''}
-    ${ES_IOS&&STATE&&!EN_OTRA_APP?`<div class="card cielo" style="margin-top:0"><div class="small">En iPhone, la app instalada arranca vacía. Copiá tu partida ahora y, al abrir la app, tocá «Ya tenía partida» y «Pegar lo que copié».</div>
+    ${EN_OTRA_APP?`<div class="small">Estás viendo el juego dentro de otra aplicación. Para instalarlo hay que abrirlo en ${ES_IOS?'Safari':'Chrome'}.</div>`:''}
+    ${ES_IOS&&STATE&&!EN_OTRA_APP?`<div class="card cielo" style="margin-top:0;clear:both"><div class="small">En iPhone, la app instalada arranca vacía. Copiá tu partida ahora y, al abrir la app, tocá «Ya tenía partida» y «Pegar lo que copié».</div>
       <button class="btn wide" style="margin-top:10px" onclick="copiar(JSON.stringify(STATE),this)">Copiar mi partida</button></div>`:''}
-    <ol class="pasos">${pasos.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>
+    <div id="guia"><ol class="pasos">${pasos.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>
+    ${ES_IOS&&!EN_OTRA_APP?`<details><summary>¿No te sale así?</summary><ul class="small">
+      <li><b>La barra se ve chiquita.</b> Tocá la dirección, abajo de todo, y salen los botones.</li>
+      ${IOS_VIEJO||IPAD||CHROME_IOS?'':`<li><b>En la barra ya está ${ico('compartir',20)}.</b> Tocá ese y seguí con «Ver más».</li>`}
+      <li><b>Ves una brújula ${ico('brujula',20)}.</b> Abriste el enlace desde otra aplicación. Tocala para pasar a Safari y tocá Instalar otra vez.</li>
+      <li><b>Tu teléfono está en inglés.</b> Buscá los mismos dibujos: «Share», «View More», «Add to Home Screen» y «Add».</li></ul></details>`:''}</div>
     <div class="btnrow">${EN_OTRA_APP?`<button class="btn" onclick="copiar(ENLACE,this)">Copiar el enlace</button>`:''}
       <button class="btn main" onclick="cerrarDlg()">Entendido</button></div>`);
 }
